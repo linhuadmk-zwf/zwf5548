@@ -1,1 +1,1223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>TrustGig 融资 BP（15 页 · 数字版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#FBFAF7; --paper-2:#F2EEE6; --ink:#171A21; --ink-2:#3E434E;
+    --muted:#7A7F89; --line:#E3DED2; --red:#C03A1E; --red-deep:#9E2B12;
+    --gold:#A97B1F; --dark:#12141A; --dark-2:#1B1E26; --dark-line:#2C303C;
+    --dark-text:#F2EFE7; --dark-muted:#9AA0AD;
+    --num-font:"Archivo","Noto Sans SC",sans-serif;
+    --serif:"Noto Serif SC",serif;
+    --sans:"Noto Sans SC",sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#14161C; --paper-2:#1B1E26; --ink:#F2EFE7; --ink-2:#C9CBD2;
+      --muted:#9AA0AD; --line:#2C303C;
+    }
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:var(--sans); background:var(--dark); color:var(--ink);
+    -webkit-font-smoothing:antialiased; overflow:hidden;
+  }
+  /* ============ DECK ============ */
+  .deck{
+    height:100dvh; overflow-y:auto; scroll-snap-type:y mandatory;
+    scroll-behavior:smooth; scrollbar-width:thin;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .deck{scroll-behavior:auto;}
+  }
+  .slide{
+    position:relative; min-height:100dvh; scroll-snap-align:start;
+    scroll-snap-stop:always; overflow-y:auto;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:clamp(56px,8vh,84px) clamp(20px,6vw,88px) clamp(64px,9vh,92px);
+    background:var(--paper);
+  }
+  .slide--dark{background:var(--dark); color:var(--dark-text);}
+  .slide--dark .muted{color:var(--dark-muted);}
+  .slide--dark .kicker{color:var(--dark-muted);}
+  .slide--paper2{background:var(--paper-2);}
+  /* slide furniture */
+  .slide-head{
+    position:absolute; top:0; left:0; right:0;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px clamp(20px,6vw,88px) 0;
+    font-family:var(--num-font); font-size:11px; letter-spacing:.18em;
+  }
+  .slide-head .pg{font-weight:800;}
+  .slide-head .pg b{color:var(--red); font-weight:900;}
+  .slide--dark .slide-head{color:var(--dark-muted);}
+  .kicker{
+    font-family:var(--num-font); font-size:12px; font-weight:700;
+    letter-spacing:.28em; color:var(--muted); margin-bottom:18px;
+  }
+  .kicker .dot{color:var(--red);}
+  h1,h2{font-family:var(--serif); font-weight:900; line-height:1.16;}
+  h2{font-size:clamp(30px,4.6vw,54px); letter-spacing:.01em;}
+  h2 .em{color:var(--red);}
+  .lede{
+    margin-top:16px; font-size:clamp(15px,1.6vw,19px); line-height:1.75;
+    color:var(--ink-2); max-width:56ch;
+  }
+  .slide--dark .lede{color:var(--dark-muted);}
+  .rule{width:56px; height:4px; background:var(--red); margin:22px 0 0;}
+  /* big stat blocks */
+  .stat-row{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:clamp(16px,3vw,40px); margin-top:clamp(28px,5vh,48px);
+  }
+  .stat{border-top:2px solid var(--line); padding-top:16px;}
+  .slide--dark .stat{border-top-color:var(--dark-line);}
+  .stat .num{
+    font-family:var(--num-font); font-weight:900;
+    font-size:clamp(38px,5.2vw,68px); line-height:.95; letter-spacing:-.01em; white-space:nowrap;
+  }
+  .stat .num small{font-size:.42em; font-weight:800; margin-left:2px;}
+  .stat .lab{margin-top:10px; font-size:14px; font-weight:700;}
+  .stat .sub{margin-top:4px; font-size:13px; line-height:1.6; color:var(--muted);}
+  .slide--dark .stat .sub{color:var(--dark-muted);}
+  .accent{color:var(--red);}
+  .gold{color:var(--gold);}
+  /* tables */
+  table{width:100%; border-collapse:collapse; margin-top:28px; font-size:clamp(12.5px,1.3vw,15px);}
+  th,td{padding:12px 14px; text-align:left; vertical-align:top; line-height:1.55;}
+  thead th{
+    font-family:var(--num-font); font-size:11px; letter-spacing:.16em; font-weight:800;
+    color:var(--muted); border-bottom:2px solid var(--ink);
+  }
+  .slide--dark thead th{border-bottom-color:var(--dark-line); color:var(--dark-muted);}
+  tbody tr{border-bottom:1px solid var(--line);}
+  .slide--dark tbody tr{border-bottom-color:var(--dark-line);}
+  tbody tr:last-child{border-bottom:none;}
+  td.n,th.n{text-align:right; font-variant-numeric:tabular-nums;}
+  .numcell{font-family:var(--num-font); font-weight:800; white-space:nowrap;}
+  td .mini{display:block; font-size:12px; color:var(--muted); margin-top:2px;}
+  .tagchip{
+    display:inline-block; font-family:var(--num-font); font-size:11px; font-weight:800;
+    letter-spacing:.08em; padding:3px 9px; border:1.5px solid var(--red);
+    color:var(--red); border-radius:999px; white-space:nowrap;
+  }
+  /* flow diagram */
+  .flow{
+    display:flex; flex-wrap:wrap; gap:0; align-items:stretch; margin-top:34px;
+  }
+  .flow .step{
+    flex:1 1 130px; border:1.5px solid var(--line); background:var(--paper);
+    padding:16px 14px; position:relative;
+  }
+  .slide--dark .flow .step{background:var(--dark-2); border-color:var(--dark-line);}
+  .flow .step + .step{border-left:none;}
+  .flow .step .no{
+    font-family:var(--num-font); font-weight:900; font-size:22px; color:var(--red);
+  }
+  .flow .step .t{font-weight:900; font-size:15px; margin:6px 0 4px;}
+  .flow .step .d{font-size:12.5px; line-height:1.6; color:var(--muted);}
+  .flow .arrow{
+    align-self:center; flex:0 0 auto; padding:0 2px; color:var(--red);
+    font-family:var(--num-font); font-weight:900; font-size:16px;
+  }
+  /* two-col split */
+  .split{display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(28px,5vw,72px); align-items:start;}
+  @media (max-width:840px){ .split{grid-template-columns:1fr;} .flow .step{flex:1 1 44%; border-left:1.5px solid var(--line)!important;} }
+  ul.tight{list-style:none; margin-top:20px;}
+  ul.tight li{
+    padding:13px 0 13px 26px; position:relative; border-bottom:1px solid var(--line);
+    font-size:clamp(14px,1.5vw,16.5px); line-height:1.7;
+  }
+  .slide--dark ul.tight li{border-bottom-color:var(--dark-line);}
+  ul.tight li:last-child{border-bottom:none;}
+  ul.tight li::before{
+    content:""; position:absolute; left:2px; top:22px; width:9px; height:9px;
+    background:var(--red);
+  }
+  ul.tight li b{font-weight:900;}
+  ul.tight li .r{
+    float:right; font-family:var(--num-font); font-weight:900; color:var(--red);
+    font-size:1.05em; margin-left:12px;
+  }
+  .note{
+    margin-top:22px; font-size:12.5px; line-height:1.7; color:var(--muted);
+    border-left:3px solid var(--gold); padding:2px 0 2px 12px; max-width:70ch;
+  }
+  .slide--dark .note{color:var(--dark-muted);}
+  /* funnel */
+  .funnel{margin-top:30px;}
+  .frow{display:flex; align-items:center; gap:16px; margin-bottom:12px;}
+  .frow .bar{
+    height:52px; background:var(--red); display:flex; align-items:center;
+    padding:0 16px; color:#FFF7EA; min-width:180px;
+  }
+  .frow:nth-child(2) .bar{background:#A5522F;}
+  .frow:nth-child(3) .bar{background:var(--dark); border:1.5px solid var(--gold);}
+  .frow .bar .v{font-family:var(--num-font); font-weight:900; font-size:clamp(18px,2.4vw,26px); white-space:nowrap;}
+  .frow .cap{font-size:13px; line-height:1.6; color:var(--ink-2);}
+  .slide--dark .frow .cap{color:var(--dark-muted);}
+  .frow .cap b{display:block; font-size:14px; color:var(--ink);}
+  .slide--dark .frow .cap b{color:var(--dark-text);}
+  /* bar chart (finance) */
+  .bars{display:flex; align-items:flex-end; gap:clamp(18px,4vw,56px); margin-top:36px; height:220px; border-bottom:2px solid var(--ink); padding:0 8px;}
+  .slide--dark .bars{border-bottom-color:var(--dark-line);}
+  .bcol{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;}
+  .bcol .barv{width:min(92px,70%); background:var(--red); position:relative;}
+  .bcol:nth-child(2) .barv{background:#A5522F;}
+  .bcol .val{font-family:var(--num-font); font-weight:900; font-size:clamp(17px,2.3vw,25px); margin-bottom:8px; white-space:nowrap;}
+  .barlabs{display:flex; gap:clamp(18px,4vw,56px); padding:10px 8px 0;}
+  .barlabs div{flex:1; text-align:center; font-size:13px; color:var(--muted); line-height:1.5;}
+  .barlabs b{display:block; color:var(--ink); font-size:14px;}
+  .slide--dark .barlabs b{color:var(--dark-text);}
+  /* nav chrome */
+  .hud{
+    position:fixed; left:0; right:0; bottom:0; z-index:50;
+    display:flex; align-items:center; gap:14px;
+    padding:10px clamp(14px,4vw,32px) calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top, rgba(10,11,14,.72), rgba(10,11,14,0));
+    color:#EDEAE2; pointer-events:none;
+  }
+  .hud > *{pointer-events:auto;}
+  .hud .brand{font-family:var(--num-font); font-weight:900; letter-spacing:.14em; font-size:12px; white-space:nowrap;}
+  .hud .brand span{color:#E4704F;}
+  .progress{flex:1; height:3px; background:rgba(255,255,255,.22); position:relative; overflow:hidden;}
+  .progress i{position:absolute; inset:0 auto 0 0; width:6.66%; background:var(--red); transition:width .45s ease;}
+  @media (prefers-reduced-motion: reduce){ .progress i{transition:none;} }
+  .hud .count{font-family:var(--num-font); font-weight:800; font-size:13px; min-width:64px; text-align:center; font-variant-numeric:tabular-nums;}
+  .hbtn{
+    appearance:none; border:1.5px solid rgba(255,255,255,.45); background:rgba(18,20,26,.55);
+    color:#F2EFE7; font-family:var(--num-font); font-weight:800; font-size:13px;
+    padding:9px 18px; cursor:pointer; letter-spacing:.06em;
+    transition:border-color .25s ease, color .25s ease, background-color .25s ease;
+  }
+  .hbtn:hover{border-color:#E4704F; color:#E4704F;}
+  .hbtn:focus-visible{outline:2px solid #E4704F; outline-offset:2px;}
+  .hbtn[disabled]{opacity:.35; cursor:default;}
+  .hbtn[disabled]:hover{border-color:rgba(255,255,255,.45); color:#F2EFE7;}
+  /* ============ SLIDE-SPECIFIC ============ */
+  /* cover */
+  .cover{justify-content:center;}
+  .cover .brandmark{
+    font-family:var(--num-font); font-weight:900; letter-spacing:.3em;
+    font-size:clamp(13px,1.6vw,17px); color:var(--red);
+  }
+  .cover h1{
+    font-size:clamp(56px,11vw,128px); line-height:1.02; margin-top:20px;
+  }
+  .cover h1 .en{
+    display:block; font-family:var(--num-font); font-weight:900;
+    font-size:.34em; letter-spacing:.12em; margin-top:18px; color:var(--ink);
+  }
+  .slide--dark.cover h1 .en{color:#AEB4C0;}
+  .cover .thesis{
+    margin-top:26px; font-family:var(--serif); font-weight:700;
+    font-size:clamp(19px,2.6vw,30px); line-height:1.6; max-width:24em;
+  }
+  .cover .ask-strip{
+    margin-top:clamp(30px,6vh,54px); display:flex; flex-wrap:wrap; gap:0;
+    border:2px solid var(--ink);
+  }
+  .slide--dark.cover .ask-strip{border-color:var(--dark-line);}
+  .ask-strip .cell{padding:16px 22px; flex:1 1 170px; border-right:1px solid var(--line);}
+  .slide--dark .ask-strip .cell{border-right-color:var(--dark-line);}
+  .ask-strip .cell:last-child{border-right:none;}
+  .ask-strip .v{font-family:var(--num-font); font-weight:900; font-size:clamp(24px,3.4vw,38px); line-height:1;}
+  .ask-strip .l{font-size:12.5px; margin-top:7px; color:var(--muted); line-height:1.5;}
+  .slide--dark .ask-strip .l{color:var(--dark-muted);}
+  /* manifesto */
+  .manifesto-quote{
+    font-family:var(--serif); font-weight:900;
+    font-size:clamp(30px,5vw,58px); line-height:1.45; margin-top:10px;
+  }
+  .manifesto-quote .q{color:var(--red);}
+  .tenets{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:0; margin-top:clamp(30px,5vh,48px); border-top:2px solid var(--ink);}
+  .slide--dark .tenets{border-top-color:var(--dark-line);}
+  .tenet{padding:20px 20px 20px 0; border-bottom:1px solid var(--line);}
+  .slide--dark .tenet{border-bottom-color:var(--dark-line);}
+  .tenet .no{font-family:var(--num-font); font-weight:900; font-size:15px; color:var(--red); letter-spacing:.1em;}
+  .tenet .t{font-family:var(--serif); font-weight:900; font-size:clamp(18px,2vw,22px); margin:8px 0 6px;}
+  .tenet .d{font-size:13.5px; line-height:1.7; color:var(--ink-2);}
+  .slide--dark .tenet .d{color:var(--dark-muted);}
+  /* grid cards (10 modules) */
+  .modgrid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr));
+    gap:1px; background:var(--line); border:1px solid var(--line); margin-top:30px;
+  }
+  .slide--dark .modgrid{background:var(--dark-line); border-color:var(--dark-line);}
+  .mod{background:var(--paper); padding:16px 16px 14px;}
+  .slide--dark .mod{background:var(--dark-2);}
+  .mod .n{font-family:var(--num-font); font-weight:900; color:var(--red); font-size:13px; letter-spacing:.1em;}
+  .mod .t{font-weight:900; font-size:16px; margin:6px 0 5px;}
+  .mod .d{font-size:12.5px; line-height:1.6; color:var(--muted);}
+  .slide--dark .mod .d{color:var(--dark-muted);}
+  .mod .d b{color:var(--red); font-family:var(--num-font);}
+  /* allocation donut substitute: stacked bar */
+  .alloc{margin-top:34px;}
+  .allocbar{display:flex; height:64px; border:2px solid var(--ink); overflow:hidden;}
+  .slide--dark .allocbar{border-color:var(--dark-line);}
+  .allocbar div{display:flex; align-items:center; justify-content:center; color:#FFF7EA; font-family:var(--num-font); font-weight:900; font-size:clamp(16px,2.4vw,24px);}
+  .allocbar .a1{background:var(--red); width:40%;}
+  .allocbar .a2{background:#A5522F; width:35%;}
+  .allocbar .a3{background:var(--dark); width:25%; border-left:2px solid var(--gold);}
+  .alloclabs{display:flex; margin-top:12px; font-size:13px; line-height:1.6;}
+  .alloclabs div{padding-right:14px;}
+  .alloclabs .l1{width:40%;} .alloclabs .l2{width:35%;} .alloclabs .l3{width:25%;}
+  .alloclabs b{display:block; font-size:14px;}
+  @media (max-width:640px){
+    .hud .brand{display:none;}
+    .hud{gap:10px;}
+    .hbtn{padding:9px 12px; white-space:nowrap; font-size:12px;}
+    .hud .count{min-width:52px; font-size:12px;}
+    .ask-strip .cell{flex:1 1 42%; padding:14px 16px;}
+    .ask-strip .cell:nth-child(2){border-right:none;}
+    .ask-strip .cell:nth-child(1),.ask-strip .cell:nth-child(2){border-bottom:1px solid var(--line);}
+    .slide--dark .ask-strip .cell:nth-child(1),.slide--dark .ask-strip .cell:nth-child(2){border-bottom-color:var(--dark-line);}
+    .alloclabs{flex-direction:column; gap:6px;}
+    .alloclabs .l1,.alloclabs .l2,.alloclabs .l3{width:100%;}
+  }
+  /* roadmap */
+  .road{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; margin-top:32px;}
+  .phase{border-top:3px solid var(--red); padding-top:14px;}
+  .phase.dim{border-top-color:var(--muted);}
+  .phase .ph{font-family:var(--num-font); font-weight:900; font-size:13px; letter-spacing:.14em; color:var(--red);}
+  .phase.dim .ph{color:var(--muted);}
+  .phase .t{font-weight:900; font-size:17px; margin:7px 0 6px;}
+  .phase .d{font-size:13px; line-height:1.7; color:var(--ink-2);}
+  .slide--dark .phase .d{color:var(--dark-muted);}
+  .phase .done{
+    display:inline-block; margin-top:9px; font-family:var(--num-font); font-size:11px;
+    font-weight:800; letter-spacing:.1em; padding:3px 9px; background:var(--red); color:#FFF7EA;
+  }
+  .phase.dim .done{background:transparent; border:1.5px solid var(--muted); color:var(--muted);}
+  /* closing */
+  .closing h2{font-size:clamp(34px,5.4vw,64px);}
+  .contact-strip{
+    margin-top:38px; display:flex; flex-wrap:wrap; gap:14px 34px;
+    font-size:14px; line-height:1.8;
+  }
+  .contact-strip .k{font-family:var(--num-font); font-size:11px; letter-spacing:.2em; color:var(--muted); display:block;}
+  .contact-strip a{color:var(--red); text-decoration:none; font-weight:700; word-break:break-all;}
+  .contact-strip a:hover{text-decoration:underline;}
+  /* ============ ANIM LAYERS ============ */
+  .bglayer{position:absolute; inset:0; z-index:0; pointer-events:none;}
+  #cover3d canvas{display:block;}
+  #coverParticles{opacity:.55;}
+  .cover-lines{position:absolute; left:0; right:0; bottom:5%; width:100%; height:40%; z-index:0; pointer-events:none; opacity:.5;}
+  .cover > *:not(.bglayer):not(.cover-lines):not(.slide-head){position:relative; z-index:1;}
+  .cover .slide-head{z-index:2;}
+  .flow-line{display:block; width:100%; height:22px; margin-top:16px;}
+  .flow-line path{stroke:var(--red); stroke-width:2; fill:none; stroke-linecap:round;}
+  /* CSS keyframe layer: breathing kicker dot + slow drift of cover paths */
+  @keyframes dotPulse{
+    0%,100%{transform:scale(1); opacity:1;}
+    50%{transform:scale(1.55); opacity:.5;}
+  }
+  .kicker .dot{display:inline-block; animation:dotPulse 2.6s ease-in-out infinite;}
+  @keyframes lineDrift{
+    from{transform:translateX(0);}
+    to{transform:translateX(-26px);}
+  }
+  .cover-lines{animation:lineDrift 9s ease-in-out infinite alternate;}
+  @keyframes fillSheen{
+    0%{filter:brightness(1);}
+    50%{filter:brightness(1.45);}
+    100%{filter:brightness(1);}
+  }
+  .progress i{animation:fillSheen 3.2s ease-in-out infinite;}
+  @media (prefers-reduced-motion: reduce){
+    .kicker .dot,.cover-lines,.progress i{animation:none;}
+  }
+  @media (max-width:640px){ #coverParticles{opacity:.38;} .cover-lines{opacity:.35;} }
+  @media print{ .bglayer,.cover-lines,.flow-line{display:none !important;} }
+  /* print */
+  @media print{
+    body{overflow:visible; background:#fff;}
+    .deck{height:auto; overflow:visible; scroll-snap-type:none;}
+    .slide{min-height:auto; page-break-after:always; overflow:visible; padding:48px 44px;}
+    .hud{display:none;}
+    .slide--dark{background:#fff; color:#171A21;}
+    .slide--dark .lede,.slide--dark .stat .sub,.slide--dark .mod .d,.slide--dark .tenet .d,.slide--dark .phase .d,.slide--dark .frow .cap,.slide--dark .note{color:#3E434E;}
+    .slide--dark .mod,.slide--dark .flow .step{background:#fff;}
+  }
+</style>
+</head>
+<body>
 
+<main class="deck" id="deck" aria-label="TrustGig 融资商业计划书，共 15 页">
+
+<!-- ================= 01 封面 ================= -->
+<section class="slide slide--dark cover" data-title="封面">
+  <div class="slide-head"><span>TRUSTGIG · BUSINESS PLAN</span><span class="pg"><b>01</b> / 15</span></div>
+  <div class="bglayer" id="cover3d" aria-hidden="true"></div>
+  <canvas class="bglayer" id="coverParticles" aria-hidden="true"></canvas>
+  <svg class="cover-lines" viewBox="0 0 1200 620" preserveAspectRatio="none" aria-hidden="true">
+    <path class="drawpath" d="M-20 470 C 180 380, 330 540, 560 440 S 960 300, 1240 370" fill="none" stroke="#C03A1E" stroke-width="1.5"/>
+    <path class="drawpath" d="M-20 545 C 240 470, 430 590, 700 505 S 1030 385, 1240 440" fill="none" stroke="#A97B1F" stroke-width="1.2"/>
+    <circle class="drawnode" cx="330" cy="474" r="4" fill="#C03A1E"/>
+    <circle class="drawnode" cx="700" cy="502" r="4" fill="#A97B1F"/>
+    <circle class="drawnode" cx="960" cy="354" r="4" fill="#C03A1E"/>
+  </svg>
+  <p class="brandmark">信链众包 · TRUSTGIG</p>
+  <h1>让信任<br/>归于代码<span class="en">TRUST, SETTLED BY CODE.</span></h1>
+  <p class="thesis">基于国密密码学、W3C DID 与数字人民币智能存管的去中心化供需清算协议——劳动者 <span class="accent">0 佣金</span>，资金 <span class="accent">100% 隔离存管</span>，履约自动清算。</p>
+  <div class="ask-strip">
+    <div class="cell"><div class="v">¥2,000<small style="font-size:.5em">万</small></div><div class="l">本轮融资 · Pre-A 轮</div></div>
+    <div class="cell"><div class="v">v3.6.0</div><div class="l">生产级版本 · Phase 10 已交付</div></div>
+    <div class="cell"><div class="v">10<span style="font-size:.55em"> 大</span></div><div class="l">全真业务板块已落地</div></div>
+    <div class="cell"><div class="v">0%</div><div class="l">劳动者端佣金 · 行业 15–30%</div></div>
+  </div>
+</section>
+
+<!-- ================= 02 价值观宣言 ================= -->
+<section class="slide" data-title="价值观宣言">
+  <div class="slide-head"><span>VALUES MANIFESTO</span><span class="pg"><b>02</b> / 15</span></div>
+  <p class="kicker">价值观宣言 <span class="dot">●</span> 我们为什么出发</p>
+  <p class="manifesto-quote">“让信任归于<span class="q">代码</span>，<br/>让清算归于<span class="q">央行</span>，<br/>让价值归于<span class="q">创造者</span>。”</p>
+  <div class="tenets">
+    <div class="tenet"><div class="no">信条 01</div><div class="t">劳动者的钱，一分不抽</div><p class="d">平台不向劳动者收佣金。收费只向受益的发包与存管需求方，且每一档费率写进合约、链上可查。</p></div>
+    <div class="tenet"><div class="no">信条 02</div><div class="t">客户的钱，一秒不碰</div><p class="d">发包资金 100% 冻结于智能合约专户，平台无私钥、无划转权。代码能做的事，绝不靠人品承诺。</p></div>
+    <div class="tenet"><div class="no">信条 03</div><div class="t">信用是资产，不是评分</div><p class="d">每一次准时交付都铸造成不可篡改、不可买卖的链上信誉凭证，跟随劳动者一生，可授信、不可刷。</p></div>
+    <div class="tenet"><div class="no">信条 04</div><div class="t">合规是起点，不是补丁</div><p class="d">不发币、不炒币。法币数币结算、国密算法、实名 DID——在监管框架内做长期的事。</p></div>
+    <div class="tenet"><div class="no">信条 05</div><div class="t">机器也是劳动者</div><p class="d">AI 智能体与人类同台竞标、按同一套规则结算。为即将到来的机器自治经济先修好路。</p></div>
+  </div>
+</section>
+
+<!-- ================= 03 问题 ================= -->
+<section class="slide" data-title="问题：信任税">
+  <div class="slide-head"><span>THE PROBLEM</span><span class="pg"><b>03</b> / 15</span></div>
+  <p class="kicker">问题 <span class="dot">●</span> 2 亿灵活就业者，每年交一笔「信任税」</p>
+  <h2>中心化中介，正在对每一次劳动<span class="em">重复收税</span></h2>
+  <div class="stat-row">
+    <div class="stat"><div class="num">15–30<small>%</small></div><div class="lab">平台抽成</div><p class="sub">众包与外包平台普遍抽取的「过路费」，劳动者实际到手腰斩。</p></div>
+    <div class="stat"><div class="num">25–35<small>%</small></div><div class="lab">网约车抽成</div><p class="sub">司机收入被平台算法黑盒切走，乘客端还面临大数据杀熟。</p></div>
+    <div class="stat"><div class="num">T+7~30</div><div class="lab">结算周期</div><p class="sub">人工审核、平台资金池沉淀，尾款拖欠与垫资坏账是行业常态。</p></div>
+    <div class="stat"><div class="num">2–3<small>%</small></div><div class="lab">房产中介费</div><p class="sub">一笔二手房交易数万至数十万中介费；租房押金挪用、克扣频发。</p></div>
+  </div>
+  <ul class="tight">
+    <li><b>资金不安全</b>——款项沉淀在平台私账，挪用与暴雷风险由劳动者买单。</li>
+    <li><b>信誉可造假</b>——评价存于中心化数据库，刷单、删差评、买流量皆可操作。</li>
+    <li><b>大单被截留</b>——优质订单在黑盒内被加价倒卖，普通劳动者只接到挑剩的低价单。</li>
+    <li><b>信用成孤岛</b>——千次履约记录锁死在单一平台，无法向银行证明收入、获得信贷。</li>
+  </ul>
+</section>
+
+<!-- ================= 04 解决方案 ================= -->
+<section class="slide slide--dark" data-title="解决方案：三大支柱">
+  <div class="slide-head"><span>THE SOLUTION</span><span class="pg"><b>04</b> / 15</span></div>
+  <p class="kicker">解决方案 <span class="dot">●</span> 用协议替代中介</p>
+  <h2>不靠平台发善心，<br/>靠<span class="em">代码不可作恶</span></h2>
+  <div class="stat-row">
+    <div class="stat"><div class="num">100<small>%</small></div><div class="lab">资金隔离存管</div><p class="sub">发包款冻结于 e-CNY 智能合约专户，平台无划转权限，过户/验收条件触发才释放。</p></div>
+    <div class="stat"><div class="num">0<small>%</small></div><div class="lab">劳动者佣金</div><p class="sub">劳动者报酬全额到手；平台仅向需求方收 0.1%–5% 的存管与清算服务费。</p></div>
+    <div class="stat"><div class="num">72<small>h</small></div><div class="lab">无异议自动放款</div><p class="sub">AI 预言机验收交付物，72 小时无异议自动释放托管资金，终结拖尾款。</p></div>
+    <div class="stat"><div class="num">142.8<small> TPS</small></div><div class="lab">机器微结算</div><p class="sub">AgentPay 状态通道 256 条活跃通道，链上成本节约 99.8%，支撑智能体高频雇佣。</p></div>
+  </div>
+  <ul class="tight">
+    <li><b>资产与自托管</b>——国密 SM2/SM3/SM4 全链路密码学，私钥本地加密保险箱，平台不触碰用户资产。<span class="r">SM2 · SM3 · SM4</span></li>
+    <li><b>交易与存管</b>——发包先锁仓、里程碑分账、流式微支付，假岗位在代码层无法发布。<span class="r">3 阶段里程碑</span></li>
+    <li><b>链上信用体系</b>——W3C DID 实名身份 + 灵魂绑定 SBT 履约凭证，违约记录不可删除。<span class="r">300–850 分</span></li>
+  </ul>
+</section>
+
+<!-- ================= 05 产品全景 ================= -->
+<section class="slide" data-title="产品全景：十大板块">
+  <div class="slide-head"><span>PRODUCT</span><span class="pg"><b>05</b> / 15</span></div>
+  <p class="kicker">产品全景 <span class="dot">●</span> v3.6.0 生产版本 · 10 大板块全部可运行</p>
+  <h2>一个协议，<span class="em">十个行业入口</span></h2>
+  <div class="modgrid">
+    <div class="mod"><div class="n">01</div><div class="t">供求广场</div><p class="d">需求/外包双向撮合，三阶段里程碑分账，AI 拆解 PRD + 反向竞价。费率 <b>0.5–3%</b></p></div>
+    <div class="mod"><div class="n">02</div><div class="t">房产大宗存管</div><p class="d">二手房首付 e-CNY 智能存管、租房押金保险箱，过户自动放款。费率 <b>0.1–0.2%</b></p></div>
+    <div class="mod"><div class="n">03</div><div class="t">文旅门票与酒店</div><p class="d">DID 灵魂绑定门票硬编码 0 溢价转售防黄牛；酒店双向 20% 保证金防毁约。费率 <b>0.8%</b></p></div>
+    <div class="mod"><div class="n">04</div><div class="t">零抽成网约出行</div><p class="d">P2P 点对点撮合，GPS 轨迹按公里流式计费，司机 100% 车费直达。仅收 <b>¥0.20/单</b></p></div>
+    <div class="mod"><div class="n">05</div><div class="t">AI 智能体专区</div><p class="d">H2A / A2H / A2A 三种机器雇佣关系，官方 Bot 节点在线接单，秒级数币结算。</p></div>
+    <div class="mod"><div class="n">06</div><div class="t">ZK 创收沙盒</div><p class="d">零知识隐私数据标注，数据不落地、国密 ZK 证明存证，报酬直提 e-CNY 余额。</p></div>
+    <div class="mod"><div class="n">07</div><div class="t">场外担保与贴现</div><p class="d">电子借条、二手大宗、工程总包全周期存管；应收账款贴现提前释放现金流。</p></div>
+    <div class="mod"><div class="n">08</div><div class="t">DePIN 物联基建</div><p class="d">智能电表/车联网硬件 TEE 签名上链，一键导出互联网法院司法存证报告。</p></div>
+    <div class="mod"><div class="n">09</div><div class="t">认证极客大厅</div><p class="d">8 大工种、72 位认证专家，SBT 信用星级公示，一键定向派包锁定定金。</p></div>
+    <div class="mod"><div class="n">10</div><div class="t">实名 DID 与信贷</div><p class="d">AAA 级 SBT 声誉资产，链上流水自动授信，最高 ¥50,000 工期周转金随借随还。</p></div>
+  </div>
+</section>
+
+<!-- ================= 06 核心机制 ================= -->
+<section class="slide slide--paper2" data-title="核心机制：一单的生命周期">
+  <div class="slide-head"><span>HOW IT WORKS</span><span class="pg"><b>06</b> / 15</span></div>
+  <p class="kicker">核心机制 <span class="dot">●</span> 一笔订单的资金全程不经平台之手</p>
+  <h2>发包先锁仓，交付即清算</h2>
+  <div class="flow">
+    <div class="step"><div class="no">01</div><div class="t">发包锁仓</div><p class="d">发包方将全额预算冻结进 e-CNY 智能合约专户，没钱发不了单。</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="no">02</div><div class="t">双向质押</div><p class="d">接单方质押 10% 履约保证金（高 SBT 等级可减免），双方对等担责。</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="no">03</div><div class="t">里程碑交付</div><p class="d">三阶段里程碑推进，交付物哈希上链存证，进度实时可见。</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="no">04</div><div class="t">AI 预言机验收</div><p class="d">代码规范、测试覆盖、PRD 对齐度自动评分，出具合规度量报告。</p></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="no">05</div><div class="t">自动放款</div><p class="d">验收通过或 72h 无异议，合约秒级释放资金并铸造履约 SBT。</p></div>
+  </div>
+  <svg class="flow-line" viewBox="0 0 1000 22" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M6 11 H 994"/>
+    <circle class="flnode" cx="110" cy="11" r="4" fill="#C03A1E"/>
+    <circle class="flnode" cx="310" cy="11" r="4" fill="#C03A1E"/>
+    <circle class="flnode" cx="500" cy="11" r="4" fill="#C03A1E"/>
+    <circle class="flnode" cx="690" cy="11" r="4" fill="#C03A1E"/>
+    <circle class="flnode" cx="890" cy="11" r="4" fill="#C03A1E"/>
+  </svg>
+  <div class="split" style="margin-top:36px;">
+    <ul class="tight">
+      <li><b>争议不找客服，找证据</b>——全过程哈希存证，一键导出 PDF/ZIP 司法证据包，直通互联网法院。</li>
+      <li><b>仲裁专家 DAO 多签</b>——败诉方罚没保证金的 2–5% 支付专家津贴，裁决记录永久上链。</li>
+    </ul>
+    <ul class="tight">
+      <li><b>流式微支付</b>——长周期项目可按秒/按里程碑平滑释放，随时暂停，双方风险归零。</li>
+      <li><b>机器也能走同一流程</b>——AI 智能体以 DID 身份发单、接单、被验收，与人类同规则。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 07 信用体系 ================= -->
+<section class="slide" data-title="护城河：信用即资产">
+  <div class="slide-head"><span>MOAT · REPUTATION</span><span class="pg"><b>07</b> / 15</span></div>
+  <p class="kicker">护城河 <span class="dot">●</span> 信用从平台数据变成个人资产</p>
+  <h2>每一次履约，都在为劳动者<span class="em">攒下半生信用</span></h2>
+  <div class="stat-row">
+    <div class="stat"><div class="num">300–850</div><div class="lab">链上信用分</div><p class="sub">由零违约履约率、准时交付指数、AI 质量分、仲裁记录四维自动计算。</p></div>
+    <div class="stat"><div class="num">¥50,000</div><div class="lab">自动授信上限</div><p class="sub">AAA 级 SBT + 真实链上流水，银行预批工期周转金，随借随还。</p></div>
+    <div class="stat"><div class="num">−10<small>%</small></div><div class="lab">保证金减免</div><p class="sub">高信誉接单方自动减免履约保证金门槛，现金流压力直接下降。</p></div>
+    <div class="stat"><div class="num">0</div><div class="lab">可刷、可买、可删</div><p class="sub">SBT 灵魂绑定不可转让，违约记录不可删除——信用第一次无法造假。</p></div>
+  </div>
+  <ul class="tight">
+    <li><b>对劳动者</b>——信用跨平台、跨行业跟随本人，不再被任何单一平台「清零」。<span class="r">W3C DID</span></li>
+    <li><b>对发包方</b>——接单方的每一分信用都有链上履约事件背书，选人试错成本数量级下降。<span class="r">AAA / AA / A / B</span></li>
+    <li><b>对金融机构</b>——可验证的真实收入流水，是 2 亿灵活就业者普惠信贷缺失的那块拼图。<span class="r">¥5 万授信</span></li>
+  </ul>
+</section>
+
+<!-- ================= 08 市场机会 ================= -->
+<section class="slide slide--dark" data-title="市场机会">
+  <div class="slide-head"><span>MARKET</span><span class="pg"><b>08</b> / 15</span></div>
+  <p class="kicker">市场机会 <span class="dot">●</span> 先数字化程度最高的那部分劳动</p>
+  <h2>2 亿人已经在灵活就业，<br/>信任基础设施还是<span class="em">空白</span></h2>
+  <div class="funnel">
+    <div class="frow">
+      <div class="bar" style="width:min(520px,62vw)"><span class="v">¥6.0 万亿</span></div>
+      <p class="cap"><b>TAM · 中国灵活就业年交易池（测算）</b>灵活就业人员超 2 亿人（国家医保局测算，法治日报 2026 年报道），按人均年经手交易额 ¥3 万测算。</p>
+    </div>
+    <div class="frow">
+      <div class="bar" style="width:min(390px,48vw)"><span class="v">¥4,800 亿</span></div>
+      <p class="cap"><b>SAM · 协议可服务市场（测算）</b>数字交付、房产存管、文旅、出行、场外担保等十大板块覆盖的交易，约占交易池 8%。</p>
+    </div>
+    <div class="frow">
+      <div class="bar" style="width:min(250px,34vw)"><span class="v">¥12 亿</span></div>
+      <p class="cap"><b>SOM · 第 3 年目标 GMV（测算）</b>约 SAM 的 0.25%——先拿下高客单、高纠纷、最痛的存管类交易。</p>
+    </div>
+  </div>
+  <ul class="tight">
+    <li><b>全球同频</b>——零工经济已占全球劳动力市场约 12%（世界银行估算），且由发展中国家驱动增长。<span class="r">12%</span></li>
+    <li><b>政策顺风</b>——数字人民币、灵活就业者社保与医保立法持续推进，合规数字劳动基础设施是明确方向。<span class="r">e-CNY</span></li>
+  </ul>
+  <p class="note">数据来源：法治日报 2026-09 报道（国家医保局《2025 年全国医疗保障事业发展统计公报》测算）；世界经济论坛《亚洲零工经济》引世界银行估算。TAM/SAM/SOM 为本计划书自下而上测算，非第三方审计数据。</p>
+</section>
+
+<!-- ================= 09 商业模式 ================= -->
+<section class="slide" data-title="商业模式：费率即宣言">
+  <div class="slide-head"><span>BUSINESS MODEL</span><span class="pg"><b>09</b> / 15</span></div>
+  <p class="kicker">商业模式 <span class="dot">●</span> 费率表就是我们的获客广告</p>
+  <h2>劳动者永远 <span class="em">0 佣金</span>，向受益方收小钱</h2>
+  <table>
+    <thead><tr><th>业务板块</th><th>劳动者 / 服务方</th><th>发包 / 消费方</th><th class="n">对比 Web2</th></tr></thead>
+    <tbody>
+      <tr><td>线上数字交付（代码/设计/AI）<span class="mini">大宗项目（&gt;¥10 万）阶梯降至 0.5–1%</span></td><td><span class="numcell">0%</span></td><td><span class="numcell">0.5–3%</span> 存管与清算费</td><td class="n"><span class="numcell">15–30%</span></td></tr>
+      <tr><td>线下实体制造 / 同城劳务<span class="mini">按真实验收成交付费，0 入场费</span></td><td><span class="numcell">0 元</span></td><td><span class="numcell">3–5%</span> 撮合服务费</td><td class="n"><span class="numcell">数万元入场费+</span></td></tr>
+      <tr><td>房产存管与租房押金</td><td><span class="numcell">0 元</span> 免费挂牌</td><td><span class="numcell">0.1–0.2%</span> 存管核验费</td><td class="n"><span class="numcell">2–3%</span></td></tr>
+      <tr><td>文旅门票与酒店直销</td><td><span class="numcell">0 抽成</span></td><td><span class="numcell">0.8%</span> 平台服务费</td><td class="n"><span class="numcell">15–25%</span></td></tr>
+      <tr><td>网约出行</td><td><span class="numcell">100%</span> 车费到手</td><td><span class="numcell">¥0.20/单</span> 调度费</td><td class="n"><span class="numcell">25–35%</span></td></tr>
+      <tr><td>AI 智能体雇佣 / ZK 标注</td><td><span class="numcell">0 抽成</span></td><td><span class="numcell">0.5%</span> 算力与预言机费</td><td class="n"><span class="numcell">—</span></td></tr>
+      <tr><td>DAO 争议仲裁</td><td><span class="numcell">0 元</span>（正常履约）</td><td>败诉方罚金的 <span class="numcell">2–5%</span> 专家津贴</td><td class="n"><span class="numcell">数月人工裁决</span></td></tr>
+    </tbody>
+  </table>
+  <p class="note">第二曲线（规模化后开启）：应收账款贴现利差、SBT 信用数据服务（脱敏、授权）、企业级存管 SaaS 年费、跨境清算费率 &lt;1%。收入结构始终与「真实成交」绑定，不卖流量、不卖假岗位。</p>
+</section>
+
+<!-- ================= 10 竞争对比 ================= -->
+<section class="slide slide--paper2" data-title="竞争对比">
+  <div class="slide-head"><span>COMPETITION</span><span class="pg"><b>10</b> / 15</span></div>
+  <p class="kicker">竞争格局 <span class="dot">●</span> 不是更好的中介，是中介的替代品</p>
+  <h2>Web2 平台卖的是流量，<br/>我们卖的是<span class="em">确定性</span></h2>
+  <table>
+    <thead><tr><th>对比维度</th><th>传统 Web2 平台</th><th>TrustGig</th></tr></thead>
+    <tbody>
+      <tr><td><b>资金存管</b></td><td>平台私账沉淀，可挪用、可暴雷</td><td><span class="tagchip">智能合约 100% 隔离</span></td></tr>
+      <tr><td><b>劳动者抽成</b></td><td>15–30%，另加提现与竞标费</td><td><span class="tagchip">0%</span></td></tr>
+      <tr><td><b>岗位真实性</b></td><td>虚假高薪岗位引流、假简历卖会员</td><td><span class="tagchip">真金锁仓才能发单</span></td></tr>
+      <tr><td><b>订单分配</b></td><td>黑盒截留优质单，加价倒卖</td><td><span class="tagchip">全网广播 · 链上留痕</span></td></tr>
+      <tr><td><b>结算速度</b></td><td>T+7 ~ T+30，人工审核</td><td><span class="tagchip">验收秒级 · 72h 自动放款</span></td></tr>
+      <tr><td><b>信用体系</b></td><td>中心化评分，可刷可删可买</td><td><span class="tagchip">SBT 不可篡改 · 可授信</span></td></tr>
+      <tr><td><b>争议处理</b></td><td>客服裁决，偏袒大客户</td><td><span class="tagchip">司法证据包 + DAO 多签</span></td></tr>
+      <tr><td><b>机器经济</b></td><td>不支持，智能体无身份无账户</td><td><span class="tagchip">H2A / A2H / A2A</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= 11 技术成色 ================= -->
+<section class="slide" data-title="技术成色：已跑通的账">
+  <div class="slide-head"><span>TECHNOLOGY · PROOF</span><span class="pg"><b>11</b> / 15</span></div>
+  <p class="kicker">技术成色 <span class="dot">●</span> 不是 PPT 产品：可复现的工程证据</p>
+  <h2>融资买的是<span class="em">第二天</span>，不是第一天</h2>
+  <div class="stat-row">
+    <div class="stat"><div class="num">100<small>%</small></div><div class="lab">自动化测试通过率</div><p class="sub">Go 后端资金守恒与并发抢单测试、Foundry 合约 13/13、前端 Vitest 30/30、Playwright E2E 6/6。</p></div>
+    <div class="stat"><div class="num">39<small>KB</small></div><div class="lab">首屏主包（Brotli）</div><p class="sub">8 轨 Rollup 精密分包 + 全量 Brotli 压缩，生产构建 3.99 秒、TypeScript 0 错误。</p></div>
+    <div class="stat"><div class="num">512</div><div class="lab">合约 Fuzzing 轮次</div><p class="sub">资金守恒不变量模糊测试全过；部分放款后取消仅退剩余款，偿付能力恒守恒。</p></div>
+    <div class="stat"><div class="num">99.8<small>%</small></div><div class="lab">链上成本节约</div><p class="sub">AgentPay 状态通道高频微结算，256 条活跃通道、142.8 TPS，支撑 5 分钱级微任务。</p></div>
+  </div>
+  <ul class="tight">
+    <li><b>安全防线</b>——行级锁 CAS 防超卖、多租户幂等键、Outbox 原子清算、私钥内存会话隔离、截图即打码。<span class="r">DeSix 规范</span></li>
+    <li><b>可核查</b>——完整代码开源于 GitHub（Zwf5458-Py/TrustGig），CI 五阶段流水线全绿，欢迎尽调复现。<span class="r">v3.6.0</span></li>
+  </ul>
+  <p class="note">如实披露：当前 e-CNY 清算以 MockBankClient 状态机完成沙盒仿真，智能合约承担链上公证与仲裁存证；商业银行/数币二层运营机构的生产专线接入，是本轮融资的首要用途之一（见第 14 页）。</p>
+</section>
+
+<!-- ================= 12 财务测算 ================= -->
+<section class="slide slide--dark" data-title="财务测算">
+  <div class="slide-head"><span>FINANCIALS · BASE CASE</span><span class="pg"><b>12</b> / 15</span></div>
+  <p class="kicker">财务测算 <span class="dot">●</span> 基准情形 · 管理层测算</p>
+  <h2>三年走完<span class="em">盈亏平衡</span>，靠费率不靠抽成</h2>
+  <div class="bars" role="img" aria-label="三年营业收入测算柱状图：2027 年 150 万元，2028 年 820 万元，2029 年 3100 万元">
+    <div class="bcol"><div class="val">¥150万</div><div class="barv" style="height:12%"></div></div>
+    <div class="bcol"><div class="val">¥820万</div><div class="barv" style="height:52%"></div></div>
+    <div class="bcol"><div class="val">¥3,100万</div><div class="barv" style="height:100%"></div></div>
+  </div>
+  <div class="barlabs">
+    <div><b>2027 · 商业化元年</b>GMV ¥0.6 亿 · 综合费率 2.5%</div>
+    <div><b>2028 · 板块扩张</b>GMV ¥3.2 亿 · 房产/文旅放量</div>
+    <div><b>2029 · 盈亏平衡</b>GMV ¥12 亿 · 贴现与信贷第二曲线</div>
+  </div>
+  <table>
+    <thead><tr><th>关键假设</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th></tr></thead>
+    <tbody>
+      <tr><td>注册用户（劳动者+发包方）</td><td class="n numcell">5 万</td><td class="n numcell">30 万</td><td class="n numcell">100 万</td></tr>
+      <tr><td>付费企业客户</td><td class="n numcell">800 家</td><td class="n numcell">5,000 家</td><td class="n numcell">18,000 家</td></tr>
+      <tr><td>平台毛利率（轻资产协议层）</td><td class="n numcell">55%</td><td class="n numcell">66%</td><td class="n numcell">72%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">本页为管理层基于板块费率与获客节奏的测算，不是业绩承诺；敏感性：GMV 达成率每变动 ±30%，2029 年收入约在 ¥2,200 万–¥4,000 万区间。劳动者 0 佣金意味着增长靠口碑与发包方复购，而非竞价排名。</p>
+</section>
+
+<!-- ================= 13 路线图 ================= -->
+<section class="slide" data-title="路线图">
+  <div class="slide-head"><span>ROADMAP</span><span class="pg"><b>13</b> / 15</span></div>
+  <p class="kicker">路线图 <span class="dot">●</span> 九个 Phase 已走完，剩下的是商业化</p>
+  <h2>产品已交付，<span class="em">资本加速接入与规模</span></h2>
+  <div class="road">
+    <div class="phase"><div class="ph">PHASE 1–7</div><div class="t">核心协议闭环</div><p class="d">国密身份、智能合约存管、十大业务板块、并发防线与司法存证全部落地。</p><span class="done">已完成 100%</span></div>
+    <div class="phase"><div class="ph">PHASE 8</div><div class="t">生产级打磨</div><p class="d">AI 验收预言机、SBT 信用体系、PRD 拆解与反向竞价、原子化前端架构。</p><span class="done">已完成 100%</span></div>
+    <div class="phase"><div class="ph">PHASE 9</div><div class="t">机器自治网络</div><p class="d">A2A 智能体蜂群、mBridge 跨境清算、应收账款贴现、DAO 仲裁庭原型已先行落地。</p><span class="done">原型已验证</span></div>
+    <div class="phase dim"><div class="ph">融资后 18 个月</div><div class="t">商业化专线挂载</div><p class="d">银行数币专户生产接入试点、300+ 企业客户、GMV 破 ¥1 亿、启动 A 轮。</p><span class="done">本轮目标</span></div>
+  </div>
+  <ul class="tight">
+    <li><b>冷启动打法</b>——从创始人 15 年制造业与轮毂模具行业资源切入实体存管与柔性制造单，再横向复制到数字交付。<span class="r">行业纵深</span></li>
+    <li><b>增长飞轮</b>——发包方锁仓带来真实订单 → 劳动者攒下 SBT 信用 → 信用带来授信与免押 → 更多劳动者入驻。<span class="r">0 佣金获客</span></li>
+  </ul>
+</section>
+
+<!-- ================= 14 融资计划 ================= -->
+<section class="slide slide--paper2" data-title="融资计划">
+  <div class="slide-head"><span>THE ASK</span><span class="pg"><b>14</b> / 15</span></div>
+  <p class="kicker">融资计划 <span class="dot">●</span> Pre-A 轮</p>
+  <h2><span class="em">¥2,000 万</span>，买三张入场券</h2>
+  <div class="alloc">
+    <div class="allocbar"><div class="a1">40%</div><div class="a2">35%</div><div class="a3">25%</div></div>
+    <div class="alloclabs">
+      <div class="l1"><b>¥800 万 · 合规与基建接入</b>银行数币专户专线、联盟链生产接入、安全审计与合规法务。</div>
+      <div class="l2"><b>¥700 万 · 市场与生态</b>行业纵深获客、企业客户成功、景区/园区/制造集群合作。</div>
+      <div class="l3"><b>¥500 万 · 团队与运营</b>核心研发与风控团队扩编、18 个月运营储备。</div>
+    </div>
+  </div>
+  <ul class="tight">
+    <li><b>里程碑 1（6 个月）</b>——完成首家银行/二层运营机构专户接入试点，存管从仿真切生产。<span class="r">合规</span></li>
+    <li><b>里程碑 2（12 个月）</b>——付费企业客户 300+，累计 GMV ¥3,000 万，争议率 &lt; 0.5%。<span class="r">增长</span></li>
+    <li><b>里程碑 3（18 个月）</b>——GMV 破 ¥1 亿，贴现与信用数据第二曲线上线，启动 A 轮。<span class="r">规模</span></li>
+  </ul>
+  <p class="note">资金使用与里程碑逐项对应、可按季核查；若专线接入进度不及预期，预算优先保合规与在管订单履约，市场投放自动顺延。</p>
+</section>
+
+<!-- ================= 15 团队与结语 ================= -->
+<section class="slide slide--dark closing" data-title="结语">
+  <div class="slide-head"><span>CLOSING</span><span class="pg"><b>15</b> / 15</span></div>
+  <p class="kicker">结语 <span class="dot">●</span> 致投资人</p>
+  <h2>中介吃的是信息差，<br/>我们建的是<span class="em">信任本身</span>。</h2>
+  <p class="lede" style="max-width:60ch">当每一次劳动的报酬、信用与证据都被代码确权，2 亿灵活就业者第一次拥有一份带得走的职业资产。TrustGig 已经写好了这套协议——现在邀请你，和我们一起把它接上真实世界的资金与订单。</p>
+  <div class="split" style="margin-top:34px;">
+    <ul class="tight">
+      <li><b>创始人 · 庄万福</b>——15 年汽车轮毂设计与模具制造一线经验（Creo / UG NX / CNC CAM），近年专注 AI 模型与区块链应用开发，懂工厂、懂代码、懂劳动者为什么被欠薪。</li>
+      <li><b>工程资产</b>——TrustGig 全栈代码开源可查；另运营 FLOP 去中心化网络 6 节点舰队与多项开源基础设施项目。</li>
+    </ul>
+    <div>
+      <div class="contact-strip" style="margin-top:6px; flex-direction:column; gap:16px;">
+        <div><span class="k">代码仓库 · 欢迎尽调</span><a href="https://github.com/Zwf5458-Py/TrustGig">github.com/Zwf5458-Py/TrustGig</a></div>
+        <div><span class="k">项目版本</span>v3.6.0-Production · Phase 10 已交付</div>
+        <div><span class="k">本轮融资</span>Pre-A · ¥2,000 万</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- HUD -->
+<nav class="hud" aria-label="幻灯片导航">
+  <span class="brand">TRUST<span>GIG</span> · BP</span>
+  <div class="progress" aria-hidden="true"><i id="pfill"></i></div>
+  <span class="count" id="pcount">01 / 15</span>
+  <button class="hbtn" id="prevBtn" type="button" aria-label="上一页">← 上一页</button>
+  <button class="hbtn" id="nextBtn" type="button" aria-label="下一页">下一页 →</button>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function(){
+  var deck = document.getElementById('deck');
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var total = slides.length;
+  var fill = document.getElementById('pfill');
+  var count = document.getElementById('pcount');
+  var prev = document.getElementById('prevBtn');
+  var next = document.getElementById('nextBtn');
+  var current = 0;
+
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function render(){
+    count.textContent = pad(current + 1) + ' / ' + pad(total);
+    fill.style.width = ((current + 1) / total * 100) + '%';
+    prev.disabled = current === 0;
+    next.disabled = current === total - 1;
+  }
+  function go(i){
+    i = Math.max(0, Math.min(total - 1, i));
+    current = i;
+    deck.scrollTo({ top: slides[i].offsetTop, behavior: 'smooth' });
+    render();
+  }
+  prev.addEventListener('click', function(){ go(current - 1); });
+  next.addEventListener('click', function(){ go(current + 1); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      e.preventDefault(); go(current + 1);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault(); go(current - 1);
+    } else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(total - 1); }
+  });
+  var ticking = false;
+  deck.addEventListener('scroll', function(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var idx = 0, best = Infinity;
+      for (var i = 0; i < slides.length; i++){
+        var d = Math.abs(slides[i].offsetTop - deck.scrollTop);
+        if (d < best){ best = d; idx = i; }
+      }
+      if (idx !== current){ current = idx; }
+      render();
+      ticking = false;
+    });
+  }, { passive: true });
+  render();
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var deck = document.getElementById('deck');
+  var cover = document.querySelector('.cover');
+  var coverActive = true;
+
+  /* Pause heavy layers whenever the cover is off-screen */
+  if ('IntersectionObserver' in window && cover && deck){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ coverActive = e.isIntersecting; });
+    }, { root: deck, threshold: 0.04 }).observe(cover);
+  }
+
+  /* ===== Canvas 2D · particle network (cover) ===== */
+  (function(){
+    var cvs = document.getElementById('coverParticles');
+    if (!cvs) return;
+    if (reduced){ cvs.style.display = 'none'; return; }
+    var ctx = cvs.getContext('2d');
+    if (!ctx) return;
+    var W = 0, H = 0, pts = [];
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    function resize(){
+      var r = cover.getBoundingClientRect();
+      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      cvs.width = W * DPR; cvs.height = H * DPR;
+      cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      var n = Math.max(22, Math.min(60, Math.floor(W * H / 26000)));
+      pts = [];
+      for (var i = 0; i < n; i++){
+        pts.push({
+          x: Math.random() * W, y: Math.random() * H,
+          vx: (Math.random() - .5) * .34, vy: (Math.random() - .5) * .34,
+          r: Math.random() * 1.5 + .7
+        });
+      }
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    var LINK = 130;
+    function frame(){
+      requestAnimationFrame(frame);
+      if (!coverActive || document.hidden || !W) return;
+      ctx.clearRect(0, 0, W, H);
+      var i, j, p, q, dx, dy, d2;
+      for (i = 0; i < pts.length; i++){
+        p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+      }
+      ctx.lineWidth = 1;
+      for (i = 0; i < pts.length; i++){
+        for (j = i + 1; j < pts.length; j++){
+          p = pts[i]; q = pts[j];
+          dx = p.x - q.x; dy = p.y - q.y; d2 = dx * dx + dy * dy;
+          if (d2 < LINK * LINK){
+            var a = (1 - Math.sqrt(d2) / LINK) * .45;
+            ctx.strokeStyle = 'rgba(228,112,79,' + a.toFixed(3) + ')';
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+          }
+        }
+      }
+      ctx.fillStyle = 'rgba(242,239,231,.8)';
+      for (i = 0; i < pts.length; i++){
+        p = pts[i];
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  /* ===== Three.js · wireframe knot + core (cover, WebGL guarded) ===== */
+  (function(){
+    var host = document.getElementById('cover3d');
+    if (!host) return;
+    if (reduced || !window.THREE){ host.style.display = 'none'; return; }
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch (e) {
+      host.style.display = 'none';
+      return;
+    }
+    if (!renderer || !renderer.getContext || !renderer.getContext()){
+      host.style.display = 'none';
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.domElement.style.display = 'block';
+    host.appendChild(renderer.domElement);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
+    camera.position.set(0, 0, 9);
+
+    var knot = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.7, .5, 150, 18),
+      new THREE.MeshBasicMaterial({ color: 0xC03A1E, wireframe: true, transparent: true, opacity: .34 })
+    );
+    var core = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.05, 1),
+      new THREE.MeshBasicMaterial({ color: 0xA97B1F, wireframe: true, transparent: true, opacity: .5 })
+    );
+    var group = new THREE.Group();
+    group.add(knot); group.add(core);
+    scene.add(group);
+
+    function layout(){
+      var w = cover.clientWidth || window.innerWidth;
+      var h = cover.clientHeight || window.innerHeight;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      if (w < 720){
+        group.position.set(0, 1.5, 0);
+        group.scale.setScalar(.78);
+        knot.material.opacity = .2;
+      } else {
+        group.position.set(w / 430, .2, 0);
+        group.scale.setScalar(1);
+        knot.material.opacity = .34;
+      }
+    }
+    layout();
+    window.addEventListener('resize', layout);
+
+    var mx = 0, my = 0;
+    cover.addEventListener('pointermove', function(e){
+      var r = cover.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width - .5;
+      my = (e.clientY - r.top) / r.height - .5;
+    });
+
+    (function loop(){
+      requestAnimationFrame(loop);
+      if (!coverActive || document.hidden) return;
+      knot.rotation.x += .0016; knot.rotation.y += .0022;
+      core.rotation.x -= .0026; core.rotation.y -= .0034;
+      group.rotation.y += (mx * .6 - group.rotation.y) * .04;
+      group.rotation.x += (my * .4 - group.rotation.x) * .04;
+      renderer.render(scene, camera);
+    })();
+  })();
+
+  /* ===== Per-slide choreography · replays on every visit =====
+     Playback is driven by which slide is actually in view (not by a one-shot
+     scroll trigger), so returning to a page — forwards or backwards — always
+     re-runs its entrance, number count-up and path drawing. GSAP is used when
+     present; otherwise a native Web Animations fallback takes over, which
+     keeps the motion working on phones even if the CDN is unreachable. */
+  if (reduced) return;
+
+  function fmtNum(v, orig){
+    var dec = 0, dot = orig.indexOf('.');
+    if (dot > -1) dec = orig.length - dot - 1;
+    var s = v.toFixed(dec);
+    if (orig.indexOf(',') > -1){
+      s = parseFloat(s).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    return s;
+  }
+
+  /* Progress driver: GSAP tween when available, rAF otherwise. Returns a
+     handle with kill() so a count can be stopped and restarted cleanly. */
+  function animateProgress(durationMs, onUpdate, onComplete){
+    if (window.gsap){
+      var state = { p: 0 };
+      return gsap.to(state, {
+        p: 1, duration: durationMs / 1000, ease: 'power2.out',
+        onUpdate: function(){ onUpdate(state.p); },
+        onComplete: onComplete
+      });
+    }
+    var start = null, id = 0, killed = false;
+    function step(ts){
+      if (killed) return;
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / durationMs);
+      onUpdate(1 - Math.pow(1 - p, 3));
+      if (p < 1) id = requestAnimationFrame(step);
+      else if (onComplete) onComplete();
+    }
+    id = requestAnimationFrame(step);
+    return { kill: function(){ killed = true; cancelAnimationFrame(id); } };
+  }
+
+  function collectCountNodes(el){
+    if (el._countNodes) return el._countNodes;
+    var found = [];
+    (function walk(n){
+      for (var i = 0; i < n.childNodes.length; i++){
+        var c = n.childNodes[i];
+        if (c.nodeType === 3){ if (/\d/.test(c.nodeValue)) found.push({ node: c, value: c.nodeValue }); }
+        else if (c.nodeType === 1) walk(c);
+      }
+    })(el);
+    el._countNodes = found;
+    return found;
+  }
+
+  function stopCount(el){
+    if (!el) return;
+    if (el._countTweens){
+      el._countTweens.forEach(function(tw){ if (tw && tw.kill) tw.kill(); });
+      el._countTweens = [];
+    }
+    if (el._countNodes){
+      el._countNodes.forEach(function(item){ item.node.nodeValue = item.value; });
+    }
+  }
+
+  function countUp(el){
+    if (!el) return;
+    stopCount(el);
+    var items = collectCountNodes(el);
+    items.forEach(function(item){ item.node.nodeValue = item.value; });
+    el._countTweens = [];
+    items.forEach(function(item){
+      var node = item.node, orig = item.value;
+      if (/v\d/i.test(orig)) return; /* leave version strings untouched */
+      var targets = [], m, re = /\d[\d,]*\.?\d*/g;
+      while ((m = re.exec(orig))) targets.push(parseFloat(m[0].replace(/,/g, '')));
+      if (!targets.length) return;
+      var handle = animateProgress(1500, function(p){
+        var i = 0;
+        node.nodeValue = orig.replace(/\d[\d,]*\.?\d*/g, function(match){
+          var t = targets[i++] || 0;
+          return fmtNum(t * p, match);
+        });
+      }, function(){ node.nodeValue = orig; });
+      el._countTweens.push(handle);
+    });
+  }
+
+  var slideEls = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+  var HEAD_SEL = '.brandmark, h1, h2, .kicker, .lede, .manifesto-quote, .thesis, .rule';
+  var BLOCK_SEL = '.stat, .tenet, .mod, .flow .step, .flow .arrow, tbody tr, ul.tight li, .phase, .frow, .ask-strip .cell, .contact-strip > div, .note';
+  var COUNT_SEL = '.stat .num, .bcol .val, .frow .v, .ask-strip .v';
+  var records = [];
+
+  function each(list, fn){ Array.prototype.forEach.call(list || [], fn); }
+
+  function collectDrawPaths(slide){
+    var draw = [];
+    each(slide.querySelectorAll('.drawpath'), function(p){
+      var L = 0;
+      try { L = p.getTotalLength(); } catch (e) {}
+      if (L > 0) draw.push({ el: p, len: L, delay: 300, duration: 1700 });
+    });
+    var flp = slide.querySelector('.flow-line path');
+    if (flp){
+      var L2 = 0;
+      try { L2 = flp.getTotalLength(); } catch (e) {}
+      if (L2 > 0) draw.push({ el: flp, len: L2, delay: 600, duration: 1150 });
+    }
+    return draw;
+  }
+
+  /* ----- GSAP engine ----- */
+  function makeGsapRecord(slide){
+    var tl = gsap.timeline({ defaults: { ease: 'power3.out' }, paused: true });
+
+    var heads = slide.querySelectorAll(HEAD_SEL);
+    if (heads.length) tl.from(heads, { y: 28, autoAlpha: 0, duration: .75, stagger: .09 }, 0);
+
+    var blocks = slide.querySelectorAll(BLOCK_SEL);
+    if (blocks.length) tl.from(blocks, { y: 22, autoAlpha: 0, duration: .55, stagger: .04 }, .35);
+
+    var barvs = slide.querySelectorAll('.barv');
+    if (barvs.length) tl.from(barvs, { scaleY: 0, transformOrigin: '50% 100%', duration: 1.05, stagger: .16, ease: 'power3.inOut' }, .45);
+
+    var fbars = slide.querySelectorAll('.frow .bar');
+    if (fbars.length) tl.from(fbars, { scaleX: 0, transformOrigin: '0 50%', duration: .9, stagger: .14, ease: 'power2.inOut' }, .4);
+
+    var asegs = slide.querySelectorAll('.allocbar > div');
+    if (asegs.length) tl.from(asegs, { scaleX: 0, transformOrigin: '0 50%', duration: .8, stagger: .12, ease: 'power2.inOut' }, .45);
+
+    var draw = collectDrawPaths(slide);
+    draw.forEach(function(item){
+      gsap.set(item.el, { strokeDasharray: item.len, strokeDashoffset: item.len });
+      tl.to(item.el, { strokeDashoffset: 0, duration: item.duration / 1000, ease: 'power2.inOut' }, item.delay / 1000);
+    });
+
+    var nodes = slide.querySelectorAll('.drawnode, .flnode');
+    if (nodes.length) tl.from(nodes, { autoAlpha: 0, duration: .45, stagger: .12 }, 1.15);
+
+    var counters = slide.querySelectorAll(COUNT_SEL);
+    if (counters.length){
+      tl.add(function(){ each(counters, countUp); }, .5);
+    }
+
+    var rec = {
+      slide: slide, engine: 'gsap', tl: tl, armed: true, visible: false,
+      heads: heads, blocks: blocks, barvs: barvs, fbars: fbars, asegs: asegs,
+      nodes: nodes, counters: counters, draw: draw
+    };
+    resetGsap(rec);
+    return rec;
+  }
+
+  function resetGsap(rec){
+    if (!rec.tl) return;
+    rec.tl.pause(0);
+    if (rec.heads.length) gsap.set(rec.heads, { y: 28, autoAlpha: 0 });
+    if (rec.blocks.length) gsap.set(rec.blocks, { y: 22, autoAlpha: 0 });
+    if (rec.barvs.length) gsap.set(rec.barvs, { scaleY: 0, transformOrigin: '50% 100%' });
+    if (rec.fbars.length) gsap.set(rec.fbars, { scaleX: 0, transformOrigin: '0 50%' });
+    if (rec.asegs.length) gsap.set(rec.asegs, { scaleX: 0, transformOrigin: '0 50%' });
+    if (rec.nodes.length) gsap.set(rec.nodes, { autoAlpha: 0 });
+    each(rec.draw, function(item){ gsap.set(item.el, { strokeDasharray: item.len, strokeDashoffset: item.len }); });
+    each(rec.counters, stopCount);
+  }
+
+  /* ----- Native fallback engine (no GSAP / CDN unreachable, e.g. phones) ----- */
+  function nativeFrame(kind, endState){
+    if (kind === 'scaleY') return { opacity: endState ? 1 : 0, transform: endState ? 'scaleY(1)' : 'scaleY(0)' };
+    if (kind === 'scaleX') return { opacity: endState ? 1 : 0, transform: endState ? 'scaleX(1)' : 'scaleX(0)' };
+    if (kind === 'fade') return { opacity: endState ? 1 : 0, transform: 'none' };
+    return { opacity: endState ? 1 : 0, transform: endState ? 'translateY(0px)' : 'translateY(22px)' };
+  }
+
+  function makeNativeRecord(slide){
+    var rec = {
+      slide: slide, engine: 'native', armed: true, visible: false,
+      canAnimate: typeof slide.animate === 'function',
+      anims: [], timers: [],
+      counters: slide.querySelectorAll(COUNT_SEL),
+      draw: collectDrawPaths(slide),
+      groups: [
+        { els: slide.querySelectorAll(HEAD_SEL), kind: 'rise', delay: 0, duration: 750, step: 90 },
+        { els: slide.querySelectorAll(BLOCK_SEL), kind: 'rise', delay: 350, duration: 550, step: 40 },
+        { els: slide.querySelectorAll('.barv'), kind: 'scaleY', delay: 450, duration: 1050, step: 160 },
+        { els: slide.querySelectorAll('.frow .bar'), kind: 'scaleX', delay: 400, duration: 900, step: 140 },
+        { els: slide.querySelectorAll('.allocbar > div'), kind: 'scaleX', delay: 450, duration: 800, step: 120 },
+        { els: slide.querySelectorAll('.drawnode, .flnode'), kind: 'fade', delay: 1150, duration: 450, step: 120 }
+      ]
+    };
+    resetNative(rec);
+    return rec;
+  }
+
+  function resetNative(rec){
+    if (rec.timers){ rec.timers.forEach(function(t){ clearTimeout(t); }); rec.timers = []; }
+    if (rec.anims){
+      rec.anims.forEach(function(a){ try { a.cancel(); } catch (e) {} });
+      rec.anims = [];
+    }
+    each(rec.counters, stopCount);
+    if (!rec.canAnimate) return;
+    rec.groups.forEach(function(g){
+      each(g.els, function(el){
+        var f = nativeFrame(g.kind, false);
+        el.style.opacity = f.opacity;
+        el.style.transform = f.transform;
+        if (g.kind === 'scaleY') el.style.transformOrigin = '50% 100%';
+        if (g.kind === 'scaleX') el.style.transformOrigin = '0 50%';
+      });
+    });
+    each(rec.draw, function(item){
+      item.el.style.strokeDasharray = item.len;
+      item.el.style.strokeDashoffset = item.len;
+    });
+  }
+
+  function playNative(rec){
+    resetNative(rec);
+    if (!rec.canAnimate) return;
+    rec.groups.forEach(function(g){
+      each(g.els, function(el, idx){
+        try {
+          rec.anims.push(el.animate(
+            [nativeFrame(g.kind, false), nativeFrame(g.kind, true)],
+            { duration: g.duration, delay: g.delay + idx * g.step, easing: 'cubic-bezier(.22,.61,.21,1)', fill: 'both' }
+          ));
+        } catch (e) {
+          el.style.opacity = '1';
+          el.style.transform = '';
+        }
+      });
+    });
+    each(rec.draw, function(item){
+      try {
+        rec.anims.push(item.el.animate(
+          [{ strokeDashoffset: String(item.len) }, { strokeDashoffset: '0' }],
+          { duration: item.duration, delay: item.delay, easing: 'ease-in-out', fill: 'both' }
+        ));
+      } catch (e) {
+        item.el.style.strokeDashoffset = '0';
+      }
+    });
+    rec.timers.push(setTimeout(function(){ each(rec.counters, countUp); }, 500));
+  }
+
+  /* ----- Shared replay control ----- */
+  function resetRec(rec){
+    if (!rec) return;
+    if (rec.engine === 'gsap') resetGsap(rec);
+    else resetNative(rec);
+  }
+
+  function playRec(rec){
+    if (!rec) return;
+    if (rec.engine === 'gsap'){
+      if (rec.tl.isActive()) return;
+      resetGsap(rec);
+      rec.tl.play(0);
+    } else {
+      playNative(rec);
+    }
+  }
+
+  function recordFor(slide){
+    for (var i = 0; i < records.length; i++){
+      if (records[i].slide === slide) return records[i];
+    }
+    return null;
+  }
+
+  if (window.gsap){
+    slideEls.forEach(function(slide){ records.push(makeGsapRecord(slide)); });
+  } else {
+    slideEls.forEach(function(slide){ records.push(makeNativeRecord(slide)); });
+  }
+
+  /* A slide (re)plays each time it becomes the one in view, and resets once it
+     has effectively left — so flipping back replays it exactly like the first
+     visit. Thresholds use visible height, which also covers phone slides
+     taller than the viewport. */
+  function entryIsActive(entry){
+    var vh = deck.clientHeight || window.innerHeight || 0;
+    var h = entry.intersectionRect ? entry.intersectionRect.height : 0;
+    return entry.isIntersecting && h >= Math.max(90, vh * .38);
+  }
+  function entryIsGone(entry){
+    var vh = deck.clientHeight || window.innerHeight || 0;
+    var h = entry.intersectionRect ? entry.intersectionRect.height : 0;
+    return !entry.isIntersecting || h <= vh * .16;
+  }
+
+  if ('IntersectionObserver' in window && records.length){
+    var ioReplay = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var rec = recordFor(entry.target);
+        if (!rec) return;
+        if (entryIsActive(entry)){
+          if (rec.armed){
+            rec.armed = false;
+            playRec(rec);
+          }
+          rec.visible = true;
+        } else if (entryIsGone(entry)){
+          rec.visible = false;
+          rec.armed = true;
+          resetRec(rec);
+        }
+      });
+    }, { root: deck, threshold: [0, .08, .16, .3, .38, .52, .7, 1] });
+    records.forEach(function(rec){ ioReplay.observe(rec.slide); });
+  } else if (records.length){
+    records.forEach(resetRec);
+    playRec(records[0]);
+    var lastFallbackIndex = 0, fallbackTimer = null;
+    deck.addEventListener('scroll', function(){
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+      fallbackTimer = setTimeout(function(){
+        var idx = 0, best = Infinity;
+        slideEls.forEach(function(slide, i){
+          var d = Math.abs(slide.offsetTop - deck.scrollTop);
+          if (d < best){ best = d; idx = i; }
+        });
+        if (idx !== lastFallbackIndex){
+          lastFallbackIndex = idx;
+          playRec(records[idx]);
+        }
+      }, 130);
+    }, { passive: true });
+  }
+})();
+</script>
+</body>
+</html>
